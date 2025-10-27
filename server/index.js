@@ -9,21 +9,17 @@ const { OpenAI } = require('openai');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// تهيئة OpenAI
 const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
 });
 
-// السماح بطلبات من localhost:5173 (Vite) أو 3000 (CRA)
 app.use(cors({
   origin: ['http://localhost:5173', 'http://localhost:3000'],
   credentials: true
 }));
 
-// تحليل JSON في الطلبات
 app.use(express.json());
 
-// دالة إنشاء prompt حسب النوع واللغة
 const getContentPrompt = (contentType, topic, language) => {
   const languageNames = {
     en: 'English',
@@ -43,12 +39,10 @@ const getContentPrompt = (contentType, topic, language) => {
   return prompts[contentType] || prompts.article;
 };
 
-// نقطة النهاية (endpoint) للحصول على المحتوى
 app.post('/api/generate', async (req, res) => {
   try {
     const { topic, contentType, language } = req.body;
 
-    // التحقق من المدخلات
     if (!topic || !contentType || !language) {
       return res.status(400).json({ error: 'Missing required fields: topic, contentType, language' });
     }
@@ -61,12 +55,10 @@ app.post('/api/generate', async (req, res) => {
       return res.status(400).json({ error: 'Invalid language' });
     }
 
-    // إنشاء الـ prompt
     const prompt = getContentPrompt(contentType, topic, language);
 
-    // إرسال الطلب إلى OpenAI
     const completion = await openai.chat.completions.create({
-      model: 'gpt-4o-mini', // يمكنك تغييره إلى 'gpt-4o' إذا أردت
+      model: 'gpt-4o-mini',
       messages: [{ role: 'user', content: prompt }],
       temperature: 0.7,
       max_tokens: 300,
@@ -74,7 +66,6 @@ app.post('/api/generate', async (req, res) => {
 
     const content = completion.choices[0].message.content.trim();
 
-    // إرجاع النتيجة
     res.json({ content });
   } catch (error) {
     console.error('Server error:', error);
@@ -88,7 +79,6 @@ app.post('/api/generate', async (req, res) => {
   }
 });
 
-// بدء الخادم
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`✅ AI Content Generator Backend running on http://localhost:${PORT}`);
 });

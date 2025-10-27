@@ -1,6 +1,6 @@
 // src/components/history/HistoryPanel.tsx
 import React from 'react';
-import { Clock, Sparkles } from 'lucide-react';
+import { Clock } from 'lucide-react';
 import type { HistoryItem } from '../../types';
 
 interface HistoryPanelProps {

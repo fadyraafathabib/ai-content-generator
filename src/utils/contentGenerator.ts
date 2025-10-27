@@ -1,7 +1,6 @@
 // src/utils/contentGenerator.ts
 import type{ ContentType, Language } from '../types';
 
-// خريطة لترجمة نوع المحتوى إلى تعليمات واضحة
 
 export const generateContentFromBackend = async (
   topic: string,
