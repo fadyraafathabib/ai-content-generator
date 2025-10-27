@@ -1,0 +1,53 @@
+# Node modules
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+# Environment variables
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Logs
+logs/
+logs/*.log
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Directory for instrumented app source
+instrumented/
+
+# Serverless
+serverless/
+
+# Docker
+docker-compose.yml
+Dockerfile
+
+# TypeScript
+tsconfig.tsbuildinfo
+
+# Vite
+vite.config.ts
+vite.config.js
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# React / Vite
+.vite/
